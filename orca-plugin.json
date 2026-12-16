@@ -22,7 +22,10 @@
       {
         "name": "parallax",
         "command": "npx",
-        "args": ["-y", "@parallax-rn/mcp"]
+        "args": [
+          "-y",
+          "@parallax-rn/mcp"
+        ]
       }
     ],
     "panels": [
@@ -44,6 +47,16 @@
     },
     {
       "kind": "terminal:send"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "assets/screenshot-ready.png",
+      "alt": "Parallax panel in Orca: all doctor checks green, Ask the agent and Setup buttons"
+    },
+    {
+      "path": "assets/screenshot-issues.png",
+      "alt": "Parallax panel in Orca: doctor reports a missing emulator, Metro down and a missing SDK, each with a fix hint"
     }
   ]
 }
