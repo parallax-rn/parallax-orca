@@ -2,6 +2,14 @@
 
 An Orca ADE plugin that connects Orca-launched AI agents to [`@parallax-rn/mcp`](https://www.npmjs.com/package/@parallax-rn/mcp) and adds a minimal **Parallax** sidebar panel.
 
+## About Parallax
+
+[Parallax](https://parallax-rn.dev) is a devtool that gives an AI agent (through MCP) and you (in a desktop app) the same live view of a running React Native app: device screen and input, logs, errors, component tree and performance. It is closed source and free to use during the beta.
+
+- **This plugin works on its own.** It needs no desktop app: it offers the MCP server to Orca agents and adds the doctor and setup panel.
+- **The Parallax desktop app (macOS) is a separate, optional download:** [parallax-rn.dev/download](https://parallax-rn.dev/download). It shows what the agent sees in a window (device screen, logs, Build and Checks tabs).
+- **Data:** this plugin and the `@parallax-rn/mcp` package send nothing anywhere. Only the desktop app sends crash reports and usage counts, on by default in the beta (see the license on the website).
+
 ## What this plugin does
 
 1. **Declares the `parallax` MCP server** (`contributes.mcpServers`): offers `npx -y @parallax-rn/mcp` to agents launched by Orca. It is listed in Settings → MCP servers under **From plugins**. Checked 2026-12-16: a Claude Code session started in Orca received the server from the plugin (a test name, `parallax-orca-check`, was used so that it could not be mistaken for the agent's own registration; its `status` answered `Parallax 0.1.0-beta.19`). Fresh sessions of Antigravity CLI (1.5.32) and Codex (0.177.4) in Orca 1.4.311 did **not** receive it (tested with the same unique name), so for them use the **Setup Antigravity** and **Setup Codex** buttons.
