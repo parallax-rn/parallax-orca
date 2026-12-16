@@ -1,5 +1,7 @@
 # Parallax for React Native (Orca Plugin)
 
+![Parallax: See your React Native app from Orca](assets/cover.png)
+
 An Orca ADE plugin that connects Orca-launched AI agents to [`@parallax-rn/mcp`](https://www.npmjs.com/package/@parallax-rn/mcp) and adds a minimal **Parallax** sidebar panel.
 
 ## About Parallax
@@ -16,6 +18,9 @@ An Orca ADE plugin that connects Orca-launched AI agents to [`@parallax-rn/mcp`]
 2. **Status & Doctor panel**: runs `npx -y @parallax-rn/mcp doctor` in the active local workspace folder and displays every checklist line (`[ok]`, `[warn]`, `[fail]`) together with its `Fix` guidance as emitted, across iOS, Android, bare React Native, and Expo checks.
 3. **Agent setup buttons**: opens an Orca terminal running `npx -y @parallax-rn/mcp setup claude`, `setup codex` or `setup agy` (Antigravity CLI; needs `@parallax-rn/mcp` beta.19 or newer). You review the diff and answer prompts directly in that terminal; the plugin never answers prompts for you.
 4. **Ask the agent**: inserts a platform-neutral diagnostic prompt (`status`, `app_errors`, `app_logs`) into the active agent terminal with `enter: false` so you can review it and press Enter yourself.
+5. **Header status and desktop app link**: a badge in the panel header summarises the doctor result (green all ok, amber warnings, red failing), and a button opens the optional [Parallax desktop app download page](https://parallax-rn.dev/download) in your browser.
+
+![The Parallax panel in Orca](assets/screenshot-ready.png)
 
 ### What this plugin does not do
 

@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "parallax-orca",
   "name": "Parallax for React Native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offers @parallax-rn/mcp to Orca agents and adds a sidebar panel for doctor checks, agent setup, and diagnostic prompts.",
   "author": {
     "name": "parallax-rn",
@@ -11,6 +11,10 @@
   "repository": "https://github.com/parallax-rn/parallax-orca",
   "license": "MIT",
   "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Parallax logo and the line: See your React Native app from Orca"
+  },
   "engines": {
     "orca": ">=1.4.276"
   },

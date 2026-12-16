@@ -10,6 +10,7 @@ import {
   Collapsible,
   EmptyState,
   Heading,
+  Image,
   on,
   plugin,
   read,
@@ -17,6 +18,7 @@ import {
   Select,
   Separator,
   set,
+  shell,
   Spinner,
   Stack,
   Text,
@@ -32,6 +34,7 @@ import type {
 } from './protocol.ts'
 
 const DOCTOR_REQUEST_TIMEOUT_MS = 60_000
+const DOWNLOAD_URL = 'https://parallax-rn.dev/download'
 
 const snapshotAtom = atom<WorkspaceSnapshot | null>(null)
 const selectedTerminalAtom = atom<string>('')
@@ -43,12 +46,33 @@ const setupBusyAtom = atom<boolean>(false)
 const setupFeedbackAtom = atom<{ tone: Tone; text: string } | null>(null)
 const askBusyAtom = atom<boolean>(false)
 const askFeedbackAtom = atom<{ tone: Tone; text: string } | null>(null)
+const downloadFeedbackAtom = atom<string | null>(null)
 
 function statusTone(status: DoctorStatus): Tone {
   if (status === 'ok') return 'success'
   if (status === 'warn') return 'warning'
   if (status === 'fail') return 'danger'
   return 'neutral'
+}
+
+/** One badge for the header: the worst doctor row wins; null until doctor has answered. */
+function overallStatus(doctor: DoctorResult | null, loading: boolean): { tone: Tone; text: string } {
+  if (loading) return { tone: 'neutral', text: 'Checking' }
+  if (!doctor) return { tone: 'neutral', text: 'No check yet' }
+  if (doctor.counts.fail > 0 || (doctor.error && doctor.items.length === 0)) {
+    return { tone: 'danger', text: doctor.counts.fail > 0 ? `${doctor.counts.fail} failing` : 'Doctor failed' }
+  }
+  if (doctor.counts.warn > 0) return { tone: 'warning', text: `${doctor.counts.warn} warnings` }
+  if (doctor.counts.ok > 0) return { tone: 'success', text: 'All checks ok' }
+  return { tone: 'neutral', text: 'No check yet' }
+}
+
+async function openDownload(): Promise<void> {
+  try {
+    await shell.openExternal(DOWNLOAD_URL)
+  } catch (err) {
+    set(downloadFeedbackAtom, `Could not open the link: ${errorMessage(err)}`)
+  }
 }
 
 function errorMessage(err: unknown): string {
@@ -186,6 +210,8 @@ export default function Panel() {
   const setupFeedback = read(setupFeedbackAtom)
   const askBusy = read(askBusyAtom)
   const askFeedback = read(askFeedbackAtom)
+  const downloadFeedback = read(downloadFeedbackAtom)
+  const overall = overallStatus(doctor, doctorLoading)
 
   const targets = snap?.targets ?? []
   const agentTargets = targets.filter((t) => t.isAgent)
@@ -203,7 +229,11 @@ export default function Panel() {
     <Stack gap="md">
       <Stack gap="xs">
         <Row justify="between" align="center" wrap>
-          <Heading level={1}>Parallax</Heading>
+          <Row gap="sm" align="center">
+            <Image src="assets/icon.png" alt="Parallax" size="xs" rounded />
+            <Heading level={1}>Parallax</Heading>
+            <Badge tone={overall.tone}>{overall.text}</Badge>
+          </Row>
           <Button
             icon="refresh"
             size="sm"
@@ -388,6 +418,24 @@ export default function Panel() {
           />
         ) : null}
       </Stack>
+
+      <Card
+        title="Parallax desktop app (optional)"
+        description="This plugin works without it. The macOS app shows what the agent sees in a window: device screen, logs and errors, component tree."
+      >
+        <Stack gap="sm">
+          <Row gap="xs" wrap>
+            <Button variant="outline" size="sm" icon="open-external" onPress={openDownload}>
+              Get the Parallax app
+            </Button>
+          </Row>
+          {downloadFeedback ? (
+            <Text size="xs" tone="warning">
+              {downloadFeedback}
+            </Text>
+          ) : null}
+        </Stack>
+      </Card>
 
       <Text size="xs" muted>
         iOS simulator & Android emulator (phones: see Parallax guide). Bare React Native & Expo dev

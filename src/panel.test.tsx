@@ -149,3 +149,32 @@ test('shows target terminal picker when multiple terminals exist', async () => {
   assert.deepEqual(view.warnings, [])
   assert.deepEqual(view.refusals, [])
 })
+
+test('header shows the worst doctor status and the desktop app button opens the download page', async () => {
+  const host = mockHost({
+    requests: {
+      'parallax.context': () => ({
+        workspaceId: 'ws-1',
+        workspaceName: 'my-rn-app',
+        branch: 'main',
+        targets: [],
+        defaultTerminalId: null
+      }),
+      'parallax.doctor': () => sampleDoctor
+    }
+  })
+
+  view = await mount(panel, { host })
+
+  // sampleDoctor has one failing row: the header badge is the danger one.
+  const badge = view.find({ type: 'Badge', text: '1 failing' })
+  assert.ok(badge)
+  assert.equal(badge.props.tone, 'danger')
+  assert.ok(view.find({ type: 'Image' }))
+
+  await view.press({ role: 'button', text: 'Get the Parallax app' })
+  assert.deepEqual(host.callsOf('shell.openExternal'), [{ url: 'https://parallax-rn.dev/download' }])
+  assert.deepEqual(view.errors, [])
+  assert.deepEqual(view.warnings, [])
+  assert.deepEqual(view.refusals, [])
+})
