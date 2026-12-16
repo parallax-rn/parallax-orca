@@ -1,0 +1,49 @@
+{
+  "manifestVersion": 2,
+  "id": "parallax-orca",
+  "name": "Parallax for React Native",
+  "version": "0.1.0",
+  "description": "Offers @parallax-rn/mcp to Orca agents and adds a sidebar panel for doctor checks, agent setup, and diagnostic prompts.",
+  "author": {
+    "name": "parallax-rn",
+    "url": "https://github.com/parallax-rn"
+  },
+  "repository": "https://github.com/parallax-rn/parallax-orca",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": {
+    "orca": ">=1.4.276"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "mcpServers": [
+      {
+        "name": "parallax",
+        "command": "npx",
+        "args": ["-y", "@parallax-rn/mcp"]
+      }
+    ],
+    "panels": [
+      {
+        "id": "parallax",
+        "title": "Parallax",
+        "icon": "layers",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "terminal:send"
+    }
+  ]
+}
